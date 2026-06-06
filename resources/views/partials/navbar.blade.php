@@ -22,9 +22,12 @@
                     Mode Gelap
                 </button>
 
-                @auth (session()->has('user'))
+                @auth
                     <span class="text-white me-3">
-                        {{ session('user') }}
+                        {{ auth()->user()->name ?? session('user') }}
+                        @if(auth()->check() && auth()->user()->isAdmin())
+                            <span class="badge bg-danger ms-2">Admin</span>
+                        @endif
                     </span>
                     <form action="{{ route('logout') }}" method="POST" class="d-inline m-0 p-0">
                         @csrf

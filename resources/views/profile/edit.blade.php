@@ -6,6 +6,18 @@
     </x-slot>
 
     <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 mb-4">
+            @if(auth()->check())
+                <div class="d-flex align-items-center">
+                    <h3 class="mb-0">Role: </h3>
+                    @if(auth()->user()->isAdmin())
+                        <span class="badge bg-danger ms-2">Admin</span>
+                    @else
+                        <span class="badge bg-secondary ms-2">User</span>
+                    @endif
+                </div>
+            @endif
+        </div>
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
                 <div class="max-w-xl">
