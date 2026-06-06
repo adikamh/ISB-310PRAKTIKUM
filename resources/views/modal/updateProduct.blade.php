@@ -29,6 +29,17 @@
                         </select>
                     </div>
                     <div class="mb-3">
+                        <label class="form-label">Brand</label>
+                        <select class="form-control" name="brand_id" required>
+                            @foreach ($brands as $brand)
+                                <option value="{{ $brand->brand_id }}"
+                                    {{ $item->brand_id == $brand->brand_id ? 'selected' : '' }}>
+                                    {{ $brand->nama_brand }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-3">
                         <label class="form-label">Harga Produk</label>
                         <input type="number" class="form-control" name="product_price"
                             value="{{ $item->product_price }}" required>

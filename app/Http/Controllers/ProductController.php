@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
-use App\Models\product;
+use App\Models\Product;
+use App\Models\Brand;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 
@@ -16,8 +17,9 @@ class ProductController extends Controller
     public function index()
     {
         $category = Category::all();
-        $products = product::with('category')->get();
-        return view('product', compact('products', 'category'));
+        $brands = Brand::all();
+        $products = Product::with(['category', 'brand'])->get();
+        return view('product', compact('products', 'category', 'brands'));
     }
 
     /**
@@ -36,6 +38,7 @@ class ProductController extends Controller
         $validateData = $request->validate([
             'product_name' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,category_id',
+            'brand_id' => 'required|exists:brands,brand_id',
             'product_price' => 'required|numeric',
             'product_stock' => 'required|integer',
             'product_image' => 'required|image|mimes:jpg,png,jpg,webp|max:2048'
@@ -77,6 +80,7 @@ class ProductController extends Controller
         $validateData = $request->validate([
             'product_name' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,category_id',
+            'brand_id' => 'required|exists:brands,brand_id',
             'product_price' => 'required|numeric',
             'product_stock' => 'required|integer',
             'product_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048'
