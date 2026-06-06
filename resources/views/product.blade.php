@@ -47,7 +47,7 @@
                                             <button type="submit" class="btn btn-danger btn-sm w-100">Hapus</button>
                                         </form>
                                     @else
-                                        <button class="btn btn-secondary btn-sm w-100" 
+                                        <button class="btn btn-secondary btn-sm w-100 btn-wishlist" 
                                             data-bs-toggle="modal"
                                             data-bs-target="#wishlistModal">
                                             Tambah ke Wishlist

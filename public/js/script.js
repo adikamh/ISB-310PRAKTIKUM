@@ -119,3 +119,10 @@ function hapusWishlist() {
 
 updateBadgeWishlist();
 aktifkanTombolWishlist();
+// Render wishlist when modal is shown (Bootstrap event)
+const wishlistModalEl = document.getElementById('wishlistModal');
+if (wishlistModalEl) {
+    wishlistModalEl.addEventListener('show.bs.modal', function () {
+        tampilkanWishlist();
+    });
+}
