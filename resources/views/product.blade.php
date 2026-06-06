@@ -7,11 +7,13 @@
     <div class="container mt-5">
         <div class="d-flex justify-content-between mb-3 align-items-center">
             <h3 class="mb-4">Daftar Sepatu</h3>
-            <button type="button" class="btn btn-primary" 
-                data-bs-toggle="modal"
-                data-bs-target="#tambahProdukModal">
-                Tambah Produk
-            </button>
+            @if(auth()->check() && auth()->user()->isAdmin())
+                <button type="button" class="btn btn-primary" 
+                    data-bs-toggle="modal"
+                    data-bs-target="#tambahProdukModal">
+                    Tambah Produk
+                </button>
+            @endif
         </div>
         @csrf
         <div class="row g-3">
@@ -30,17 +32,25 @@
                                 </p>
                                 <p class="card-text stok-text mb-3">Stok: {{ $item->product_stock }}</p>
                                 <div class="d-flex gap-2 mt-auto">
-                                    <button class="btn btn-primary btn-sm w-100" 
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#editProdukModal{{ $item->product_id }}">
-                                        Update
-                                    </button>
-                                    <form action="{{ route('products.destroy', $item->product_id) }}" 
-                                        method="POST" class="w-100 m-0">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm w-100">Hapus</button>
-                                    </form>
+                                    @if(auth()->check() && auth()->user()->isAdmin())
+                                        <button class="btn btn-primary btn-sm w-100" 
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#editProdukModal{{ $item->product_id }}">
+                                            Update
+                                        </button>
+                                        <form action="{{ route('products.destroy', $item->product_id) }}" 
+                                            method="POST" class="w-100 m-0">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm w-100">Hapus</button>
+                                        </form>
+                                    @else
+                                        <button class="btn btn-secondary btn-sm w-100" 
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#wishlistModal">
+                                            Tambah ke Wishlist
+                                        </button>
+                                    @endif
                                 </div>
                             </div>
                         </div>
