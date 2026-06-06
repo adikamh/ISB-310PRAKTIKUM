@@ -27,6 +27,8 @@
                                     alt="{{ $item->product_name }}" 
                                     style="height: 200px; object-fit: cover;">
                                 <h5 class="card-title">{{ $item->product_name }}</h5>
+                                <p class="card-text mb-1"><strong>Brand:</strong> {{ $item->brand->nama_brand ?? '-' }}</p>
+                                <p class="card-text mb-1"><strong>Kategori:</strong> {{ $item->category->category_name ?? '-' }}</p>
                                 <p class="card-text harga-text text-danger mb-1">
                                     Harga: Rp {{ number_format($item->product_price, 0, ',', '.') }}
                                 </p>
